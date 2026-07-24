@@ -10,7 +10,11 @@
 - 訓練辨識事實、背景、主張、理由、證據、例子與結論。
 - 訓練找出因果、代表性、穩定性、可執行性等隱含假設。
 - 從相反立場、適用範圍及不同職能視角提出批判性問題。
-- 每輪固定 3 題，等使用者回答後才進行批改。
+- 每輪固定 3 題，一次只顯示一題，完成三題後才統一批改。
+- 平台支援合適表單時優先使用互動式作答；不支援時維持一般對話文字。
+- 第三題後會檢查必填項目；若有缺漏，由使用者決定補完或直接批改。
+- 六個較難下筆的項目會提供「想一想」與「可以這樣開頭」。
+- 批改維持嚴格標準，但改用台灣常用語與容易閱讀的短句。
 - 所有判斷都以使用者提供的文章為依據，不擅自補入外部事實。
 
 ## 適用平台
@@ -18,6 +22,7 @@
 本 Skill 採用 [`SKILL.md`](critical-thinking-coach/SKILL.md) 與 `references/` 的 Agent Skills 結構。
 
 - Codex App／ChatGPT 桌面版
+- Claude 桌面版
 - Codex CLI
 - Codex IDE extension
 - 其他支援 [Agent Skills 規格](https://agentskills.io/specification) 的 AI 工具
@@ -39,6 +44,7 @@ critical-thinking-coach/
         ├── coaching-feedback.md
         ├── critical-questions.md
         ├── hidden-assumptions.md
+        ├── interaction-flow.md
         └── timed-training.md
 ```
 
@@ -148,17 +154,28 @@ Codex 安裝後通常會自動偵測新的 Skill；若沒有出現，請重新�
 
 ### 3. 回答每輪題目
 
-每輪固定提供 3 題。題目會標示明確的段落或句子範圍，也會先說明名詞定義、作答項目及偏離方向的情況。
+每輪固定 3 題，但一次只顯示一題。回答第 1 題後才會看到第 2 題，回答第 2 題後才會看到第 3 題；前兩題回答後不會先收到提示或批改。
+
+若平台有能收集本題所有必填文字的選項或表單功能，教練會優先使用；若沒有，就直接在對話視窗顯示一般文字題目，不使用展開區塊或模擬下拉選單。
+
+判斷依據、與上下文的關係、必要性、假設失效後的影響、提問的重要性及對結論的影響，會附上簡單小問句與開頭句型。這些內容只幫助下筆，不會暗示答案，也不是新的必填項目。
 
 ### 4. 接受教練式批改
 
-教練會逐題指出：
+收到第 3 題答案後，教練會先檢查三題的必填項目。若有缺漏，會說明第幾題缺少什麼，並讓使用者選擇：
 
-- 回答是否完整且有文章依據。
-- 推論是否過度或偏離題目。
-- 哪一個步驟需要改善。
-- 一種合理的參考答案。
-- 下次可重複使用的思考捷徑。
+1. 補完缺少的項目。
+2. 依現有答案直接批改。
+
+三題完整，或使用者選擇直接批改後，教練才會一次批改三題。選擇直接批改時，未回答的項目會標示為「未作答」，不會由教練自行補寫。
+
+教練會用台灣常用語和短句，依照以下五段批改：
+
+1. 這題的判斷。
+2. 你做對的地方。
+3. 還要補強的地方。
+4. 可以怎麼修改。
+5. 一種參考寫法。
 
 合理但不同的答案不會因為和參考答案不同，就直接被判定為錯誤。
 
@@ -183,12 +200,14 @@ Codex 安裝後通常會自動偵測新的 Skill；若沒有出現，請重新�
 - 不會使用文章外的資訊判定回答是否正確。
 - 若文章沒有足夠資訊，會直接說明無法確定。
 - 若問題要求文章中沒有提供的資訊，會回答不知道，並說明文章未提供該資訊。
+- 互動式選項或表單由平台能力決定，無法保證每次都會出現；無法使用時會自動改成一般對話文字。
 - 其他 AI 工具即使支援 Agent Skills，也可能有不同的檔案位置、工具權限或輸出能力。
 
 ## 參考文件
 
 - [Skill 主流程](critical-thinking-coach/SKILL.md)
 - [作答項目說明](critical-thinking-coach/references/answer-items.md)
+- [逐題互動與完整性檢查](critical-thinking-coach/references/interaction-flow.md)
 - [分類練習規則](critical-thinking-coach/references/classification.md)
 - [隱含假設練習規則](critical-thinking-coach/references/hidden-assumptions.md)
 - [批判性提問規則](critical-thinking-coach/references/critical-questions.md)
@@ -198,5 +217,6 @@ Codex 安裝後通常會自動偵測新的 Skill；若沒有出現，請重新�
 ## 官方文件
 
 - [OpenAI：Build skills](https://learn.chatgpt.com/docs/build-skills)
+- [Anthropic：Visual and interactive content](https://support.claude.com/en/articles/13641943-visual-and-interactive-content)
 - [Agent Skills 規格](https://agentskills.io/specification)
 - [GitHub：About the repository README file](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes)
